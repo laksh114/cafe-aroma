@@ -45,6 +45,18 @@ const otpLimiter = rateLimit({
 app.use('/api/users/otp-send', otpLimiter);
 app.use('/api/users/otp-verify', otpLimiter);
 
+// Database connection and seeding middleware (vital for Vercel serverless functions)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    await seedData();
+    next();
+  } catch (err) {
+    console.error('Database connection/seeding error in middleware:', err);
+    res.status(500).json({ error: 'Database connection failed' });
+  }
+});
+
 // Routes
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/menu', require('./routes/menuRoutes'));

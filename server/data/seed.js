@@ -4,7 +4,14 @@ const MenuItem = require('../models/MenuItem');
 const Review = require('../models/Review');
 const Gallery = require('../models/Gallery');
 
+let isSeeded = false;
+let isSeeding = false;
+
 const seedData = async () => {
+  if (isSeeded || isSeeding) {
+    return;
+  }
+  isSeeding = true;
   try {
     // Check if admin user exists, if not seed
     const adminExists = await User.findOne({ email: 'admin@cafearoma.com' });
@@ -272,8 +279,11 @@ const seedData = async () => {
       }
       console.log('Seeded gallery items successfully.');
     }
+    isSeeded = true;
   } catch (error) {
     console.error('Error seeding data:', error);
+  } finally {
+    isSeeding = false;
   }
 };
 
