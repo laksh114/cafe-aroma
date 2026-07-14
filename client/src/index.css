@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-orange-50/50 dark:bg-zinc-900/50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-coffee-brown/40 rounded-full hover:bg-coffee-brown/60 transition-colors duration-200;
+}
+
+/* Glassmorphism effects */
+.glass {
+  background: rgba(250, 246, 240, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass {
+  background: rgba(36, 25, 23, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Premium Gold Text Glow */
+.glow-gold {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Coffee Steam Particle Styles */
+.steam-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 60px;
+  position: relative;
+}
+
+.steam-particle {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 20px;
+  background: linear-gradient(to top, rgba(212, 175, 55, 0.4), rgba(245, 245, 220, 0));
+  border-radius: 50%;
+  filter: blur(1.5px);
+}
+
+/* Masonry Layout classes */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-gap: 1.5rem;
+  grid-auto-flow: dense;
+}
+
+/* Lightbox styles */
+.lightbox-overlay {
+  background: rgba(12, 7, 6, 0.95);
+}
+
+/* Shake Animation for Input validation errors */
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
